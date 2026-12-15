@@ -204,7 +204,9 @@ button.play:hover .chip{background:rgba(20,17,12,.95);}
 /* project posters carry their own title at the bottom, so their chip sits top-right */
 .card button.play .chip{left:auto;right:10px;top:10px;bottom:auto;}
 
+.group{font-size:1.05rem;margin:0 0 .7em;}
 .also{margin-top:clamp(56px,7vw,80px);padding-top:28px;border-top:1px dashed var(--line);}
+.papers + .also{margin-top:clamp(28px,4vw,40px);padding-top:0;border-top:0;}
 .also h3{font-size:1.05rem;margin:0 0 .7em;}
 .also ul{margin:0;padding:0;list-style:none;display:grid;gap:14px;}
 .also li{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line);}
