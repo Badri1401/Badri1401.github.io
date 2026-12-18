@@ -280,6 +280,9 @@ button.play.mini:hover{border-color:var(--accent);}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start;}
 .contact .ask{font:600 clamp(1.6rem,1.2rem + 1.4vw,2.3rem)/1.15 var(--sans);letter-spacing:-.02em;margin:0 0 .5em;max-width:18ch;}
 .contact .mail{font-weight:600;}
+.contact .profiles{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:1em 0;font-weight:500;font-size:15px;}
+.contact .profiles a{color:var(--ink);text-decoration:none;padding-block:4px;margin-block:0;border-bottom:1px solid var(--line);}
+.contact .profiles a:hover{color:var(--accent);border-bottom-color:var(--accent);}
 .form{display:grid;gap:14px;background:var(--raised);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,3vw,28px);box-shadow:var(--shadow);}
 .form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
 .form label{display:grid;gap:6px;font-size:14px;font-weight:500;}
@@ -331,6 +334,7 @@ button.play.mini:hover{border-color:var(--accent);}
 footer{border-top:1px solid var(--line);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;color:var(--muted);font-size:14px;}
 footer a{color:var(--muted);}
+footer .ids{white-space:nowrap;}
 
 /* ---------- small screens ---------- */
 @media (max-width: 980px){
@@ -406,6 +410,7 @@ footer a{color:var(--muted);}
   .also li{align-items:flex-start;}
 
   .contact .mail{overflow-wrap:anywhere;}
+  .contact .profiles{gap:14px 18px;}
   .form .row{grid-template-columns:1fr;}
 }
 @media (max-width: 360px){
@@ -472,10 +477,16 @@ section.band .card.more{background:transparent;}
 .hero .lead b{font-weight:600;color:var(--accent);}
 
 .hero .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:0 0 32px;}
+.hero .actions .pair{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:inherit;}
 .hero .actions .btn{display:inline-block;padding:12px 22px;border-radius:8px;background:var(--accent);color:var(--bg);font-weight:600;font-size:15px;text-decoration:none;}
 .hero .actions .btn:hover{color:var(--bg);filter:brightness(1.08);}
 .hero .actions .quiet{font-weight:500;font-size:15px;color:var(--ink);text-decoration:none;padding-block:4px;border-bottom:1px solid var(--line);}
 .hero .actions .quiet:hover{color:var(--accent);border-color:var(--accent);}
+/* "X" is one letter, so the underline stays short; the slop only grows the hit area */
+.hero .actions a[aria-label^="X"],
+.contact .profiles a[aria-label^="X"]{position:relative;}
+.hero .actions a[aria-label^="X"]::before,
+.contact .profiles a[aria-label^="X"]::before{content:"";position:absolute;inset:-10px -14px;}
 
 .hero .status{display:flex;align-items:center;gap:10px;margin:0;font:400 12.5px/1.4 var(--mono);color:var(--muted);}
 .hero .status .dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--chip);}
